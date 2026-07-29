@@ -1,0 +1,26 @@
+# macOS / non-native volume AppleDouble junk
+._*
+.DS_Store
+
+# Go
+*.exe
+*.test
+*.out
+bin/
+dist/
+vendor/
+
+# Local runtime / secrets
+*.db
+*.sqlite
+*.sqlite3
+data/
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*~
