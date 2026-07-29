@@ -1,0 +1,64 @@
+{
+  "name": "code-minion-tdd",
+  "start": "setup_workspace",
+  "nodes": [
+    {
+      "id": "setup_workspace",
+      "next": "clone_repo"
+    },
+    {
+      "id": "clone_repo",
+      "next": "detect_toolchain"
+    },
+    {
+      "id": "detect_toolchain",
+      "next": "install_deps"
+    },
+    {
+      "id": "install_deps",
+      "next": "build_context_for_change"
+    },
+    {
+      "id": "build_context_for_change",
+      "next": "planner"
+    },
+    {
+      "id": "planner",
+      "next": "write_tests"
+    },
+    {
+      "id": "write_tests",
+      "next": "verify_red"
+    },
+    {
+      "id": "verify_red",
+      "on_success": "engineer",
+      "on_failure": "write_tests"
+    },
+    {
+      "id": "engineer",
+      "next": "build_check"
+    },
+    {
+      "id": "build_check",
+      "on_success": "run_tests",
+      "on_failure": "code_repair"
+    },
+    {
+      "id": "run_tests",
+      "on_success": "write_pr_description",
+      "on_failure": "code_repair"
+    },
+    {
+      "id": "code_repair",
+      "next": "build_check"
+    },
+    {
+      "id": "write_pr_description",
+      "next": "raise_pr"
+    },
+    {
+      "id": "raise_pr"
+    }
+  ]
+}

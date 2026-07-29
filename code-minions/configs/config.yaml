@@ -1,0 +1,49 @@
+# Application configuration for code-minions.
+# Do not commit secrets; prefer OPENAI_API_KEY / GIT_TOKEN in the environment.
+
+server:
+  port: "8080"
+
+queue:
+  driver: "redis"
+
+redis:
+  host: "localhost"
+  port: "6379"
+
+storage:
+  driver: "sqlite"
+  path: "data/code-minions.db"
+
+git:
+  token: ""              # or set GIT_TOKEN
+  allowed_repos: []      # empty = any repo; set to your org before real use
+
+llm:
+  api_key: ""            # or set OPENAI_API_KEY
+  model: "gpt-4o-mini"
+  base_url: ""
+
+agent:
+  workers: 4
+  max_repair_iterations: 2      # green-phase repair attempts
+  max_test_iterations: 2        # red-phase attempts to author a genuinely failing test
+  node_retries: 2
+  branch_prefix: "minion"
+  default_base_branch: "main"
+  max_patch_files: 25
+  max_patch_lines: 2000
+
+sandbox:
+  driver: "docker"
+  images:
+    go: "golang:1.25"
+    python: "python:3.12"
+  base_dir: "/tmp/code-minions-workspaces"
+  memory: "2g"
+  cpus: "2"
+  pids_limit: 512
+  test_timeout: "5m"
+  build_timeout: "2m"
+  install_timeout: "10m"
+  retain_failed: true
